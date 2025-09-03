@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kleopatra for macOS - Modern Homebrew Installation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .download-box {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .code {
+            background: #1a1a1a;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d1ecf1;
+            border: 1px solid #b6d4da;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .step {
+            background: white;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔐 Kleopatra for macOS</h1>
+        <p>Modern GPG certificate manager with Qt6 and KDE Frameworks 6</p>
+        <p><strong>Easy drag-and-drop file operations!</strong></p>
+    </div>
+
+    <h2>📥 Download Options</h2>
+
+    <div class="download-box">
+        <h3>Option 1: Direct Formula Download (Recommended)</h3>
+        <div class="step">
+            <h4>Step 1: Download the Formula</h4>
+            <p><a href="kleopatra.rb" download>📋 Download kleopatra.rb</a> (Right-click → Save As)</p>
+        </div>
+
+        <div class="step">
+            <h4>Step 2: Install with Homebrew</h4>
+            <div class="code">brew install --build-from-source ./kleopatra.rb</div>
+        </div>
+
+        <div class="step">
+            <h4>Step 3: Launch Kleopatra</h4>
+            <div class="code">open /Applications/kleopatra.app</div>
+        </div>
+    </div>
+
+    <div class="download-box">
+        <h3>Option 2: Complete Repository Download</h3>
+        <div class="step">
+            <h4>Download Complete Package</h4>
+            <p><a href="homebrew-kleopatra-modern.zip">📦 Download Complete Repository</a></p>
+            <p>Includes: Formula, documentation, troubleshooting guides, and examples</p>
+        </div>
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ Important:</strong> The Sign/Encrypt buttons don't work due to macOS sandboxing. 
+        Use <strong>drag & drop</strong> instead - drag files directly onto the Kleopatra window!
+    </div>
+
+    <div class="success">
+        <strong>✅ What works perfectly:</strong>
+        <ul>
+            <li>Drag & drop file operations (Sign/Encrypt/Decrypt/Verify)</li>
+            <li>Key generation and management</li>
+            <li>Built-in notepad for text operations</li>
+            <li>Certificate import/export</li>
+        </ul>
+    </div>
+
+    <h2>📋 System Requirements</h2>
+    <ul>
+        <li><strong>macOS 12.0 (Monterey) or newer</strong></li>
+        <li><strong>Homebrew</strong> package manager</li>
+        <li><strong>~1GB disk space</strong> for dependencies</li>
+    </ul>
+
+    <h2>🚀 Quick Start</h2>
+    <div class="step">
+        <h4>1. Install Homebrew (if not already installed)</h4>
+        <div class="code">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</div>
+    </div>
+
+    <div class="step">
+        <h4>2. Download and Install Kleopatra</h4>
+        <div class="code">curl -O https://modern-mac-kleopatra.paulapplegate.com/kleopatra.rb
+brew install --build-from-source ./kleopatra.rb</div>
+    </div>
+
+    <div class="step">
+        <h4>3. Test Drag & Drop</h4>
+        <ol>
+            <li>Launch Kleopatra</li>
+            <li>Create a test file: <code>echo "Hello World" > test.txt</code></li>
+            <li>Drag <code>test.txt</code> onto Kleopatra window</li>
+            <li>Select "Sign/Encrypt..." from popup menu</li>
+        </ol>
+    </div>
+
+    <h2>📚 Documentation</h2>
+    <ul>
+        <li><a href="docs/installation.html">📖 Installation Guide</a></li>
+        <li><a href="docs/usage.html">🎯 Usage Guide (Drag & Drop Instructions)</a></li>
+        <li><a href="docs/troubleshooting.html">🔧 Troubleshooting</a></li>
+        <li><a href="docs/development.html">🛠️ Development Guide</a></li>
+    </ul>
+    
+    <h2>📋 For Developers</h2>
+    <ul>
+        <li><a href="README.md">📄 README.md</a> (for GitHub)</li>
+        <li><a href="Formula/kleopatra.rb">🍺 Homebrew Formula</a></li>
+        <li><a href=".github/workflows/test.yml">🔄 CI/CD Configuration</a></li>
+    </ul>
+
+    <h2>🆚 Why This Version?</h2>
+    <table style="width:100%; border-collapse: collapse; margin: 20px 0;">
+        <tr style="background: #f8f9fa;">
+            <th style="padding: 10px; border: 1px solid #ddd;">Feature</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">This Version</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">algertc/kleopatra4mac</th>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">Qt/KDE Version</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">✅ Qt6 + KF6 (Modern)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Qt5 + KF5 (Legacy)</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kleopatra Version</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">✅ 24.02.2 (Current)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">22.07.80 (Outdated)</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">Maintenance</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">✅ Active</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">❌ Abandoned 2+ years</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">Documentation</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">✅ Comprehensive + Drag-Drop Guide</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">❌ Minimal</td>
+        </tr>
+    </table>
+
+    <h2>💬 Support</h2>
+    <p>Having issues? Check the <a href="docs/troubleshooting.html">troubleshooting guide</a> or create an issue on GitHub.</p>
+
+    <footer style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; color: #666;">
+        <p>Created by the community for macOS users who need modern GPG certificate management.</p>
+        <p><strong>Remember:</strong> Use drag & drop for file operations! 🎯</p>
+    </footer>
+</body>
+</html>

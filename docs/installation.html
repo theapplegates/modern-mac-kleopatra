@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation Guide - Kleopatra for macOS</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .code {
+            background: #1a1a1a;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .step {
+            background: white;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        nav {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../index.html">← Back to Home</a>
+        <a href="usage.html">Usage Guide</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="development.html">Development</a>
+    </nav>
+
+    <div class="header">
+        <h1>📖 Installation Guide</h1>
+        <p>Complete guide to installing Kleopatra on macOS using Homebrew</p>
+    </div>
+
+    <h2>System Requirements</h2>
+    <ul>
+        <li><strong>macOS 12.0 (Monterey) or newer</strong></li>
+        <li><strong>Homebrew</strong> package manager</li>
+        <li><strong>~1GB free disk space</strong> for dependencies</li>
+        <li><strong>Administrative privileges</strong> (for some system configurations)</li>
+    </ul>
+
+    <h2>Quick Installation</h2>
+
+    <div class="step">
+        <h4>1. Add the Homebrew Tap</h4>
+        <div class="code">brew tap paulapplegate/kleopatra-modern</div>
+    </div>
+
+    <div class="step">
+        <h4>2. Install Kleopatra</h4>
+        <div class="code">brew install kleopatra</div>
+    </div>
+
+    <div class="step">
+        <h4>3. Launch Kleopatra</h4>
+        <div class="code"># Option 1: Command line
+kleopatra
+
+# Option 2: GUI (Applications folder)
+open /Applications/kleopatra.app
+
+# Option 3: Terminal launch (recommended for better file access)
+open $(brew --prefix)/Applications/kleopatra.app</div>
+    </div>
+
+    <h2>Alternative: Direct Download Installation</h2>
+
+    <div class="step">
+        <h4>1. Download Formula</h4>
+        <div class="code">curl -O https://modern-mac-kleopatra.paulapplegate.com/kleopatra.rb</div>
+    </div>
+
+    <div class="step">
+        <h4>2. Install from Downloaded Formula</h4>
+        <div class="code">brew install --build-from-source ./kleopatra.rb</div>
+    </div>
+
+    <h2>Post-Installation Setup</h2>
+
+    <div class="step">
+        <h4>1. Test Drag-and-Drop</h4>
+        <ol>
+            <li>Launch Kleopatra</li>
+            <li>Create a test file: <code>echo "Hello World" > test.txt</code></li>
+            <li>Drag <code>test.txt</code> onto Kleopatra window</li>
+            <li>Select "Sign/Encrypt..." from popup menu</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <h4>2. Configure Services</h4>
+        <div class="code"># Start DBus (required)
+brew services start dbus
+
+# Restart GPG agent (if needed)
+killall -9 gpg-agent</div>
+    </div>
+
+    <div class="step">
+        <h4>3. Grant Full Disk Access (Optional)</h4>
+        <p>For maximum compatibility:</p>
+        <ol>
+            <li><strong>System Settings</strong> → <strong>Privacy & Security</strong> → <strong>Full Disk Access</strong></li>
+            <li>Click <strong>"+"</strong> and add: <code>$(brew --prefix)/Applications/kleopatra.app/Contents/MacOS/kleopatra</code></li>
+            <li>Restart Kleopatra</li>
+        </ol>
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ Important:</strong> The Sign/Encrypt buttons and File menu don't work due to macOS sandboxing. 
+        Use <strong>drag & drop</strong> instead - it works perfectly!
+    </div>
+
+    <h2>Installation Troubleshooting</h2>
+
+    <div class="step">
+        <h4>Build Failures</h4>
+        <div class="code"># Update Homebrew first
+brew update && brew upgrade
+
+# Reinstall if needed
+brew uninstall kleopatra
+brew install kleopatra</div>
+    </div>
+
+    <div class="step">
+        <h4>DBus Connection Failed</h4>
+        <div class="code"># Restart DBus service
+brew services restart dbus
+
+# Check DBus status
+brew services list | grep dbus</div>
+    </div>
+
+    <div class="step">
+        <h4>Permission Issues</h4>
+        <ol>
+            <li>Launch from Terminal: <code>open $(brew --prefix)/Applications/kleopatra.app</code></li>
+            <li>Grant Full Disk Access (see step 3 above)</li>
+            <li>Try different file locations (Desktop, Documents)</li>
+        </ol>
+    </div>
+
+    <h2>Next Steps</h2>
+    <p>After successful installation:</p>
+    <ol>
+        <li>Read the <a href="usage.html">Usage Guide</a> for drag-and-drop instructions</li>
+        <li>Check <a href="troubleshooting.html">Troubleshooting</a> for common issues</li>
+        <li>Configure your GPG keys and certificates</li>
+    </ol>
+
+    <footer style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; color: #666;">
+        <p><a href="../index.html">← Back to Home</a></p>
+        <p>Remember: Use <strong>drag & drop</strong> for file operations! 🎯</p>
+    </footer>
+</body>
+</html>

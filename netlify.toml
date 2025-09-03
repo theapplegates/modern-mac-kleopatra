@@ -1,0 +1,22 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "*.rb"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Content-Disposition = "attachment"
+
+[[headers]]
+  for = "*.zip"
+  [headers.values]
+    Content-Type = "application/zip"
+    Content-Disposition = "attachment"
+
+[[headers]]
+  for = "*.md"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[build.environment]
+  NODE_VERSION = "18"

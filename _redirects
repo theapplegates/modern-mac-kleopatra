@@ -1,0 +1,15 @@
+# Netlify redirects file
+# Redirect markdown files to HTML versions
+/docs/installation.md /docs/installation.html 301
+/docs/usage.md /docs/usage.html 301
+/docs/troubleshooting.md /docs/troubleshooting.html 301
+/docs/development.md /docs/development.html 301
+
+# Force proper MIME type for Ruby files
+/kleopatra.rb /kleopatra.rb 200
+/Formula/kleopatra.rb /Formula/kleopatra.rb 200
+
+# Ensure proper headers for downloads
+/*  X-Frame-Options: DENY
+/*  X-Content-Type-Options: nosniff
+/*  Referrer-Policy: strict-origin-when-cross-origin
