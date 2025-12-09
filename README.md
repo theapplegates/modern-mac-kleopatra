@@ -1,163 +1,64 @@
-# Homebrew Kleopatra Modern
+# Homebrew Kleopatra for macOS
 
-[![CI](https://github.com/paulapplegate/homebrew-kleopatra-modern/actions/workflows/test.yml/badge.svg)](https://github.com/paulapplegate/homebrew-kleopatra-modern/actions/workflows/test.yml)
-[![Website](https://img.shields.io/website?url=https%3A%2F%2Fmodern-mac-kleopatra.paulapplegate.com)](https://modern-mac-kleopatra.paulapplegate.com)
+This repository aims to provide a Homebrew tap for installing Kleopatra, the KDE Certificate Manager and GUI for OpenPGP/CMS cryptography, on macOS.
 
-A modern Homebrew tap for **Kleopatra** - the KDE certificate manager and GUI for OpenPGP and CMS cryptography, built with Qt6 and KDE Frameworks 6.
+**IMPORTANT: Due to persistent and unresolved dependency issues when attempting to build from this tap directly, it is currently recommended to install Kleopatra using the proven and functional `algertc/kleopatra4mac` tap.**
 
-## 🔐 What is Kleopatra?
+This repository (`theapplegates/kleopatra-modern`) can still serve as a project reference, for documentation, or for future development efforts.
 
-Kleopatra is a powerful certificate manager that provides:
-- **PGP Key Management** - Create, import, export, and manage OpenPGP keys
-- **File Encryption/Decryption** - Secure your documents and files
-- **Digital Signatures** - Sign and verify file authenticity
-- **Certificate Management** - Handle both PGP and X.509 certificates
-- **Smartcard Support** - Work with hardware security tokens
-- **Built-in Notepad** - Sign and encrypt text directly
+## Recommended Installation (using `algertc/kleopatra4mac`)
 
-## 🚀 Installation
+To get a working Kleopatra installation on your macOS system, please follow these steps:
 
-### Quick Install
+1.  **Add the `algertc` tap:**
+
+    ```bash
+    brew tap algertc/kleopatra4mac
+    ```
+
+2.  **Install Kleopatra:**
+
+    ```bash
+    brew install algertc/kleopatra4mac/kleopatra
+    ```
+
+3.  **Complete Setup (Automatic Fixes Included):**
+
+    Start the required background service:
+    ```bash
+    brew services start dbus
+    ```
+
+    Install and configure the PIN entry program (for password prompts):
+    ```bash
+    brew install pinentry-mac
+    echo "pinentry-program $(brew --prefix)/bin/pinentry-mac" > ~/.gnupg/gpg-agent.conf
+    killall -9 gpg-agent
+    ```
+
+    (Optional) Make it visible in Launchpad/Applications:
+    ```bash
+    cd /Applications && unzip $(brew --prefix kleopatra)/app.zip
+    ```
+
+## Troubleshooting
+
+If Kleopatra doesn't start, try running it from the terminal to see error messages:
+
 ```bash
-brew tap paulapplegate/kleopatra-modern
-brew install kleopatra
+/opt/homebrew/bin/kleopatra
 ```
 
-### Alternative: Direct Install from Website
+If you encounter a `libassuan.0.dylib` error, it should be automatically resolved by the `post_install` step of the `algertc/kleopatra4mac/kleopatra` formula. If not, you can manually create the symlink:
+
 ```bash
-curl -O https://modern-mac-kleopatra.paulapplegate.com/kleopatra.rb
-brew install --build-from-source ./kleopatra.rb
+ln -s /opt/homebrew/opt/libassuan/lib/libassuan.9.dylib /opt/homebrew/opt/libassuan/lib/libassuan.0.dylib
 ```
-
-### Requirements
-- **macOS Monterey (12.0) or newer**
-- **Homebrew** package manager
-- **~1GB disk space** for dependencies
-
-## 📖 Usage
-
-### 🎯 **IMPORTANT: How to Sign/Encrypt Files**
-
-⚠️ **The Sign/Encrypt buttons and File menu don't work** due to macOS sandboxing restrictions.
-
-✅ **Use Drag & Drop instead** (it's actually faster!):
-
-1. **Launch Kleopatra** (Applications folder or `kleopatra` command)
-2. **Drag any file** from Finder directly onto the Kleopatra window
-3. **Choose your action**:
-   - `Sign/Encrypt...` - Sign and/or encrypt the file
-   - `Decrypt/Verify...` - Decrypt and/or verify signatures
-4. **Complete the operation** using the dialogs that appear
-
-![Drag and Drop Demo](docs/drag-drop-demo.gif)
-
-### Other Functions That Work Normally:
-- ✅ Creating new PGP keys
-- ✅ Managing certificates and keyring
-- ✅ Built-in notepad (File → Notepad)
-- ✅ Import/export keys
-- ✅ All settings and configuration
-
-## 🔧 Troubleshooting
-
-### "Nothing happens when I click Sign/Encrypt"
-This is expected! Use **drag and drop** instead - it's a known limitation of the macOS port.
-
-### Permission Issues
-If drag & drop doesn't work, grant **Full Disk Access**:
-1. **System Settings** → **Privacy & Security** → **Full Disk Access**
-2. **Click "+" and add**: `/Applications/kleopatra.app/Contents/MacOS/kleopatra`
-3. **Restart Kleopatra**
-
-### DBus Not Running
-```bash
-brew services start dbus
-```
-
-### GPG Agent Issues
-```bash
-killall -9 gpg-agent
-kleopatra  # Restart Kleopatra
-```
-
-## 🆚 Why This Tap?
-
-### vs. algertc/homebrew-kleopatra4mac
-- ✅ **Modern**: Qt6 + KDE Frameworks 6 (vs Qt5)
-- ✅ **Current**: Kleopatra 24.02.2 (vs 22.07.80)
-- ✅ **Maintained**: Active development (vs abandoned 2+ years)
-- ✅ **Better docs**: Clear usage instructions with drag-and-drop
-
-### vs. Building from Source
-- ✅ **Simple**: One-command install vs complex build process
-- ✅ **Reliable**: Tested formula vs manual dependency management
-- ✅ **Fast**: Pre-built bottles when available
-
-## 🏗️ Advanced Usage
-
-### Launch from Terminal (Recommended)
-Launching from Terminal gives better file access:
-```bash
-open /Applications/kleopatra.app
-```
-
-### Manual GPG Operations
-For command-line users:
-```bash
-# Sign a file
-gpg --detach-sign document.txt
-
-# Verify signature  
-gpg --verify document.txt.sig document.txt
-
-# List your keys
-gpg --list-secret-keys
-```
-
-### Configuration Files
-- GPG config: `~/.gnupg/gpg.conf`
-- GPG agent: `~/.gnupg/gpg-agent.conf` (auto-configured)
-- Kleopatra settings: `~/Library/Preferences/org.kde.kleopatra.plist`
-
-## 📚 Documentation
-
-- [Installation Guide](docs/installation.md)
-- [Usage Examples](docs/usage.md) 
-- [Troubleshooting](docs/troubleshooting.md)
-- [Development](docs/development.md)
-
-## 🤝 Contributing
-
-Contributions welcome! Please:
-1. **Fork** this repository
-2. **Create a feature branch**: `git checkout -b my-feature`
-3. **Test your changes** thoroughly
-4. **Submit a pull request**
-
-### Testing the Formula
-```bash
-brew install --build-from-source ./Formula/kleopatra.rb
-brew test kleopatra
-```
-
-## 📄 License
-
-- **Formula**: MIT License
-- **Kleopatra**: GPL-2.0+ and LGPL-2.1+ (KDE project)
-
-## 🙏 Credits
-
-- **KDE Community** - Original Kleopatra development
-- **algertc** - Pioneer macOS port (homebrew-kleopatra4mac)  
-- **Paul Applegate** - Modern KF6/Qt6 port and Homebrew formula
-
-## 💬 Support
-
-- **Website**: [modern-mac-kleopatra.paulapplegate.com](https://modern-mac-kleopatra.paulapplegate.com)
-- **Issues**: [GitHub Issues](https://github.com/paulapplegate/homebrew-kleopatra-modern/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/paulapplegate/homebrew-kleopatra-modern/discussions)
-- **KDE Community**: [KDE forums](https://discuss.kde.org/)
 
 ---
 
-**Remember**: Use **drag & drop** for file operations - it works great! 🎯
+## About this Repository (`theapplegates/kleopatra-modern`)
+
+This repository was an attempt to port a modern Kleopatra (based on KDE Frameworks 6) to macOS via Homebrew. While the KF6 effort proved challenging due to dependency conflicts, the working KF5 formula has been integrated into `algertc/kleopatra4mac` to provide a functional solution for macOS users.
+
+Contributions to improve the KF6 porting effort are welcome, but users should be aware of the complexities involved.
